@@ -1,0 +1,392 @@
+@import url(https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap);
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+:root {
+    /* Color Palette */
+    --primary-color: #3aa80b;
+    --primary-light: #6b8e23;
+    --background-color: #f8f9fa;
+    --text-color: #333;
+    --white: #ffffff;
+    --gray: #6c757d;
+    --light-gray: #e9ecef;
+
+    /* Typography */
+    --font-family: "Quicksand", sans-serif;
+    --base-font-size: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    width: 100%;
+    margin-top: 60px; /* Sesuaikan dengan tinggi navbar */
+}
+
+/* Navbar Styles */
+.navbar {
+    padding: 1rem 1.5rem;
+    background-color: var(--white);
+    height: auto;
+    min-height: 60px;
+    width: 100%;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.08);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: all 0.3s ease-in-out;
+}
+
+.container-fluid {
+    width: 100%;
+    max-width: 1400px;
+    padding: 0 1.5rem;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.navbar-brand:hover {
+    color: var(--primary-light);
+}
+
+.navbar-nav {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 600;
+    color: var(--text-color);
+    transition: all 0.3s ease-in-out;
+    font-size: 1rem;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+}
+
+.navbar-nav .nav-link:hover {
+    background: var(--light-gray);
+    color: var(--primary-color);
+}
+
+/* Responsive Navbar */
+@media (max-width: 991px) {
+    .container-fluid {
+        padding: 0 1rem;
+    }
+    .navbar-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        background: var(--white);
+        padding: 1rem;
+        width: 100%;
+        border-radius: 10px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.08);
+    }
+}
+
+/* Footer Styles */
+.footer {
+    background-color: var(--white);
+    padding: 4rem 0;
+    border-top: 2px solid var(--light-gray);
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    gap: 2rem; /* Menambah jarak antar elemen */
+    align-items: flex-start; /* Pastikan elemen sejajar */
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 280px;
+    margin-bottom: 2rem;
+    padding: 0 1rem; /* Tambah padding agar tidak dempet */
+}
+
+.footer-section h5 {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem; /* Jarak antara teks dan garis */
+}
+
+.footer-links {
+    list-style: none;
+    font-size: 1rem;
+    padding-left: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem; /* Jarak antar item lebih enak dibaca */
+}
+
+.footer-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    display: inline-block; /* Supaya padding klik lebih luas */
+    padding: 0.3rem 0;
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+    transform: translateX(4px); /* Efek geser saat hover */
+    transition: all 0.3s ease;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--light-gray);
+    font-size: 1rem;
+    color: var(--gray);
+}
+
+/* Responsive Footer */
+@media (max-width: 992px) {
+    .footer-content {
+        flex-direction: column;
+        align-items: center; /* Tengahin semua elemen */
+        text-align: center;
+        gap: 3rem; /* Tambah jarak antar bagian */
+    }
+
+    .footer-section {
+        width: 100%;
+        max-width: 500px; /* Batasi lebar di layar kecil */
+    }
+
+    .footer-section h5 {
+        font-size: 1.1rem; /* Kurangi ukuran agar tidak terlalu besar */
+        margin-bottom: 1rem;
+        border-bottom-width: 1.5px; /* Kurangi ketebalan garis */
+    }
+}
+
+@media (max-width: 600px) {
+    .footer {
+        padding: 3rem 0; /* Kurangi padding biar lebih kompak */
+    }
+
+    .footer-content {
+        gap: 2rem; /* Kurangi gap biar lebih rapat */
+    }
+
+    .footer-links li {
+        margin-bottom: 0.6rem; /* Kurangi jarak antar item */
+    }
+
+    .footer-bottom {
+        font-size: 0.9rem; /* Kurangi ukuran teks biar pas */
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--primary-color);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--light-gray);
+}
+
+/* Card Hover Effect */
+.hover-shadow {
+    transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+    border-radius: 10px;
+}
+
+.hover-shadow:hover {
+    box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.2);
+    transform: translateY(-8px);
+}
+
+/* Button Styles */
+.btn-orange {
+    background-color: var(--primary-color) !important;
+    color: var(--white) !important;
+    border-radius: 50px;
+    transition: background-color 0.3s ease;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.btn-orange:hover {
+    background-color: var(--primary-light) !important;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding: 0 1rem;
+    }
+}
+
+/* Container slider agar penuh dan seragam */
+.slider-container {
+    width: 100vw;
+    height: 85vh; /* Ukuran default */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Pastikan semua gambar memiliki ukuran yang sama meskipun bentuknya berbeda */
+.slider-img {
+    aspect-ratio: 16/9;
+    width: 100%;
+    object-fit: cover; /* Pastikan gambar menyesuaikan tanpa distorsi */
+    transition: transform 0.8s ease-in-out;
+}
+
+/* Untuk layar lebih kecil (tablet & mobile) */
+@media (max-width: 1024px) {
+    .slider-container {
+        height: 70vh; /* Lebih pendek agar tidak terlalu besar */
+    }
+}
+
+@media (max-width: 768px) {
+    .slider-container {
+        height: 60vh; /* Sesuaikan untuk tablet dan HP */
+    }
+    .slider-img {
+        aspect-ratio: 4 / 3; /* Lebih kotak agar pas di layar kecil */
+    }
+}
+
+@media (max-width: 480px) {
+    .slider-container {
+        height: 50vh; /* Lebih kecil untuk HP */
+    }
+    .slider-img {
+        aspect-ratio: 1 / 1; /* Hampir kotak untuk tampilan HP */
+    }
+}
+
+/* Animasi halus saat slide berubah */
+.carousel-item {
+    transition: opacity 1s ease-in-out, transform 0.8s ease-in-out;
+    opacity: 0;
+    transform: scale(1.02);
+}
+
+.carousel-item.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Gaya caption */
+.carousel-caption {
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 12px;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    text-align: center;
+}
+
+.carousel-item.active .carousel-caption {
+    opacity: 1;
+}
+
+/* Efek overlay pada caption */
+.caption-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+}
+
+/* RESPONSIVE: Sesuaikan tinggi slider berdasarkan ukuran layar */
+@media (min-width: 1400px) {
+    .slider-container {
+        height: 90vh;
+    }
+}
+
+@media (max-width: 1199px) and (min-width: 768px) {
+    .slider-container {
+        height: 75vh;
+    }
+    .carousel-caption {
+        bottom: 10%;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 767px) {
+    .slider-container {
+        height: 60vh;
+    }
+    .carousel-caption {
+        bottom: 8%;
+        font-size: 14px;
+        padding: 12px;
+    }
+}
+
+.border-gradient {
+    background: linear-gradient(90deg, #ff8c00, #ff3b3b);
+    height: 4px;
+    width: 40%;
+    border-radius: 2px;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.02);
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15);
+}

@@ -1,0 +1,22 @@
+services:
+  frankenphp:
+    # change container name
+    container_name: kejari
+    restart: always
+    build:
+      context: .
+    # octane setup
+    entrypoint: php artisan serve --host=0.0.0.0 --port=8000
+    networks:
+      - caddy # network to "caddy"
+    volumes:
+      - .:/app
+      - /etc/ssl/certs/kejari-fullchain.crt:/etc/caddy/ssl/kejari-fullchain.crt:ro
+      - /etc/ssl/private/kejari.key:/etc/caddy/ssl/kejari.key:ro
+    environment:
+      SERVER_NAME: ":80"
+      FRANKENPHP_CONFIG: "worker /app/public/index.php"
+
+networks:
+  caddy:
+    external: true
